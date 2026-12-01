@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(Yatzy VERSION 1.0
-        DESCRIPTION "Yatzy Approval Kata, C version"
+        DESCRIPTION "Yatzy Test Design Kata, C version"
         LANGUAGES C CXX)
 
 set(CMAKE_C_STANDARD 99)

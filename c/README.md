@@ -1,5 +1,5 @@
-Yatzy Approval Kata - C version
-===============================
+Yatzy Test Design Kata - C version
+==================================
 
 Please read the instructions in the [top-level README](../README.md) first.
 

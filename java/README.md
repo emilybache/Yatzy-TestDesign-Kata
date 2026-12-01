@@ -1,5 +1,5 @@
-Yatzy Approval Kata - Java version
-==================================
+Yatzy Test Design Kata - Java version
+=====================================
 
 Please read the instructions in the [top-level README](../README.md) first.
 

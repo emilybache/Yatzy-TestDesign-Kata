@@ -1,5 +1,5 @@
-Yatzy Approval Kata
-===================
+Yatzy Test Design Kata
+======================
 
 This repo contains code that scores rolls in the dice game Yatzy. What the code should do is described in
 [yatzy_rules.md](yatzy_rules.md), and also in the [Yatzy Kata Description](https://sammancoaching.org/kata_descriptions/yatzy.html).
@@ -63,7 +63,7 @@ Install TextTest: see [texttest.org](http://texttest.org). It's a Python package
 
 Run TextTest from the folder this README is in:
 
-    cd Yatzy-Approval-Kata
+    cd Yatzy-TestDesign-Kata
     texttest          # the GUI
     texttest -con     # or the console interface
 
