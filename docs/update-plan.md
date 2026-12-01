@@ -77,12 +77,25 @@ See [cli-contract.md](cli-contract.md) for the full specification.
   treat Unicode spaces as whitespace, so the Python adapter and yatzy1 were changed to match.
 - `java/README.md` is out of date now (it describes the removed Maven plugin). It will be rewritten in steps 5/8.
 
-### 4. C
-- [ ] Update CMake: newer googletest and ApprovalTests.cpp, C++14 or later, and make `--coverage` an option.
-- [ ] Add `yatzy2.c` and `yatzy3.c` that mirror the Python bugs. C can't throw, so crash bugs return an
-      error code that the command-line program reports as `CRASH`.
-- [ ] Add a `yatzy_cli` executable for each version (parse input, validate, score, print per the contract).
-- [ ] Keep the gtest/ApprovalTests starter test and make sure it builds and runs.
+### 4. C ✅
+- [x] Update CMake: googletest v1.18.0 and ApprovalTests.cpp v.10.14.0, C++17 for the tests,
+      `--coverage` behind `-DYATZY_COVERAGE=ON` (off by default). Builds with CMake 4.5.
+- [x] Fix `yatzy1.h`: `category` is now a `typedef`, so the header is valid C. `score()` returns -1 for an
+      unknown category (it used to return 0).
+- [x] Add `yatzy2.c` and `yatzy3.c`: copies of the legacy-style `yatzy1.c` (which has no bugs) with
+      exactly the Python bugs added. C can't throw, so the crash bugs are missing `case`s in `score()`'s `switch`
+      (yatzy2: YATZY/FOURS/FIVES/SIXES; yatzy3: YATZY). Those fall through to `default`, which returns -1, and
+      the command-line program reports that as `CRASH`.
+- [x] Add one shared command-line program, `cli.c`. CMake links it with each version to build `yatzy1_cli`,
+      `yatzy2_cli` and `yatzy3_cli` (in `<build>/src/`). Each version provides `yatzyN_input.c` (category list,
+      parsing, `score_roll`) behind `yatzy_cli.h`. `text_utils.c` has the ASCII-whitespace helpers.
+      yatzy2/3 report malformed input (including dice outside 1–6) as `CRASH`, so the legacy code never indexes
+      outside its arrays.
+- [x] The gtest/ApprovalTests starter test builds and runs; it fails until a learner approves it, as intended.
+- [x] Checked against Python with the same comparison script as Java: all identical. Also built with
+      AddressSanitizer/UndefinedBehaviorSanitizer and run over malformed input (including 100 KB lines):
+      no memory errors or undefined behaviour.
+- `c/.gitignore` updated (`/build/`), and the ApprovalTests.cpp `.approval_tests_temp/` folder git-ignored.
 
 ### 5. TextTest setup
 - [ ] Keep Python yatzy1 as the default in `config.yatzy`.

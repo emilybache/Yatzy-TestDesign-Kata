@@ -246,7 +246,7 @@ int FullHouse(Roll *yatzy, int d1, int d2, int d3, int d4, int d5) {
         return 0;
 }
 
-int score(Roll *d, int category) {
+int score(Roll *d, category category) {
     switch (category) {
         case CHANCE:
             return Chance(d->dice[0], d->dice[1], d->dice[2], d->dice[3], d->dice[4]);
@@ -279,7 +279,7 @@ int score(Roll *d, int category) {
         case FULL_HOUSE:
             return FullHouse(d, d->dice[0], d->dice[1], d->dice[2], d->dice[3], d->dice[4]);
         default:
-            return 0;
+            return -1;
     };
 }
 

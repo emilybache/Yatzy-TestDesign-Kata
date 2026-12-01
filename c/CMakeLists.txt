@@ -1,15 +1,18 @@
 cmake_minimum_required(VERSION 3.16)
-set(CMAKE_VERBOSE_MAKEFILE ON)
-project(Sample VERSION 1.0
-        DESCRIPTION "Sample repo to build code and tests in.")
+project(Yatzy VERSION 1.0
+        DESCRIPTION "Yatzy Approval Kata, C version"
+        LANGUAGES C CXX)
 
 set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
 
-# uncomment these lines to enable coverage measurements using gcov
-set(CMAKE_CXX_FLAGS "--coverage")
-set(CMAKE_C_FLAGS "--coverage")
+# Turn on with -DYATZY_COVERAGE=ON to measure test coverage using gcov
+option(YATZY_COVERAGE "Build with coverage measurement (gcov)" OFF)
+if (YATZY_COVERAGE)
+    add_compile_options(--coverage)
+    add_link_options(--coverage)
+endif ()
 
 enable_testing()
 add_subdirectory(src)
 add_subdirectory(test-gtest)
-

@@ -1,5 +1,5 @@
-#ifndef SAMPLE_H
-#define SAMPLE_H
+#ifndef YATZY1_H
+#define YATZY1_H
 
 struct Roll {
     int* dice;
@@ -7,9 +7,10 @@ struct Roll {
 
 typedef struct Roll Roll;
 
-enum category {CHANCE, YATZY, ONES, TWOS, THREES, FOURS, FIVES, SIXES,
-        PAIR, TWO_PAIRS, THREE_OF_A_KIND, FOUR_OF_A_KIND, SMALL_STRAIGHT, LARGE_STRAIGHT, FULL_HOUSE};
+typedef enum category {CHANCE, YATZY, ONES, TWOS, THREES, FOURS, FIVES, SIXES,
+        PAIR, TWO_PAIRS, THREE_OF_A_KIND, FOUR_OF_A_KIND, SMALL_STRAIGHT, LARGE_STRAIGHT, FULL_HOUSE} category;
 
+/* Returns the score of the roll in the category, or -1 if the category is unknown. */
 int score(Roll*, category);
 
 int Chance(int d1, int d2, int d3, int d4, int d5);
@@ -33,4 +34,4 @@ int SmallStraight(Roll* yatzy, int d1, int d2, int d3, int d4, int d5);
 int LargeStraight(Roll* yatzy, int d1, int d2, int d3, int d4, int d5);
 int FullHouse(Roll* yatzy, int d1, int d2, int d3, int d4, int d5);
 
-#endif //SAMPLE_H
+#endif //YATZY1_H

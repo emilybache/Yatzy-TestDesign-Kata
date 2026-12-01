@@ -1,6 +1,3 @@
-/build_meson/
-/subprojects/Catch2-*/
-/subprojects/packagecache/
+/build/
 /cmake-build-*/
 .idea
-
