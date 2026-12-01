@@ -58,14 +58,24 @@ See [cli-contract.md](cli-contract.md) for the full specification.
       nothing approved, like the C starter test. TextTest is left out of the requirements because it's
       installed separately (e.g. as a `uv` tool), together with its GUI dependencies.
 
-### 3. Java
-- [ ] Modernise `pom.xml`: Java 17+ through `maven.compiler.release`, JUnit 5 and ApprovalTests.Java.
-      Remove `javacsv` and the old `texttest-maven-plugin` profile.
-- [ ] Port yatzy1, yatzy2 and yatzy3 from Python, including the same deliberate bugs and crash bugs
-      (crash bugs throw a runtime exception in the same categories).
-- [ ] Rewrite the command-line program (`CliAdapter`) to follow the contract (validation, output format, catching crashes).
-- [ ] Add a command-line entry point for each of yatzy1, yatzy2 and yatzy3, and build a runnable jar.
-- [ ] Add an optional starter approval test.
+### 3. Java ✅
+- [x] Modernise `pom.xml`: Java 17 (`maven.compiler.release`), JUnit 6.1.3 and ApprovalTests.Java 32.2.0.
+      Remove `javacsv`, the old `texttest-maven-plugin` profile, and the stale `Yatzy.iml`.
+- [x] Port yatzy1, yatzy2 and yatzy3 from Python, including the same deliberate bugs. Category is now a
+      `String`, not an enum, so yatzy2/3 can crash on unknown categories as Python does. yatzy2/3 look up
+      their scoring method by reflection, so the crash bugs happen naturally, without any planted `throw`.
+      yatzy3's `yatzy` uses a static field that's never assigned (Python uses an undefined name).
+- [x] Rewrite `CliAdapter` to follow the contract (split input on `\n` only, strip ASCII whitespace, UTF-8,
+      `BAD_INPUT`/`CRASH`).
+- [x] Entry points `org.yatzy.cli.CliAdapterYatzy1/2/3`. `mvn package -DskipTests` builds `java/target/yatzy.jar`.
+      Use `-DskipTests`: until a learner approves the starter test, it fails, which would also fail `mvn package`.
+- [x] Starter test `java/src/test/java/org/yatzy/Yatzy1Test.java`, with nothing approved (like Python and C).
+- [x] Checked against Python with a comparison script: help text, every valid line (all 252 rolls × 15 categories)
+      for every version, plus malformed lines for yatzy1. Byte-identical stdout, stderr and exit code.
+      The script will be added to the repo in step 5.
+- Side effect on Python: the contract now defines whitespace as ASCII only. Python's `strip()`/`split()` also
+  treat Unicode spaces as whitespace, so the Python adapter and yatzy1 were changed to match.
+- `java/README.md` is out of date now (it describes the removed Maven plugin). It will be rewritten in steps 5/8.
 
 ### 4. C
 - [ ] Update CMake: newer googletest and ApprovalTests.cpp, C++14 or later, and make `--coverage` an option.

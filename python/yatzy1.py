@@ -5,11 +5,12 @@ from collections import defaultdict
 
 from invalid_input import InvalidInput
 
+WHITESPACE = re.compile(r"[ \t\n\r\v\f]+")
 WHOLE_NUMBER = re.compile(r"[+-]?[0-9]+")
 
 
 def parse_dice_and_category(input_str):
-    fields = input_str.split()
+    fields = WHITESPACE.split(input_str) if input_str else []
     if len(fields) != 2:
         raise InvalidInput("Input should contain a space separating dice and category")
     dice_str, category = fields

@@ -21,6 +21,10 @@ This applies to:
 
 - Text is UTF-8. Lines end with `\n` on every platform (Java must not use `println` on Windows,
   where it writes `\r\n`).
+- Input is split into lines on `\n` only. A `\r` is part of the line (and then removed as whitespace).
+- "Whitespace" always means ASCII whitespace: space, `\t`, `\n`, `\r`, `\v`, `\f`. Unicode spaces, such as
+  a non-breaking space, are not whitespace. (Python's `str.strip()`/`str.split()` and Java's
+  `String.strip()` treat them as whitespace, so neither can be used as-is.)
 - The exit code is `0`, both after printing help and after reading all of standard input.
 
 ## Help mode
@@ -91,7 +95,7 @@ The checks run in this order, and only the first one that fails is reported:
 | 4 | One or more values are outside 1–6 | `Illegal dice values: <values>` |
 | 5 | The category is not one of the valid categories | `Unknown category: <category>` |
 
-- Fields are separated by one or more whitespace characters (spaces or tabs).
+- Fields are separated by one or more (ASCII) whitespace characters.
 - `<values>` lists the out-of-range values as written in the input, in input order, joined with `, `.
   For example, `0,2,3,4,7` gives `Illegal dice values: 0, 7`.
 - A value too large for the language's integer type is out of range (check 4), not a crash.

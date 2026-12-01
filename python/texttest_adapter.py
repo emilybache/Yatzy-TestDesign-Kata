@@ -15,6 +15,9 @@ import sys
 
 from invalid_input import InvalidInput
 
+# Only ASCII whitespace is stripped, so that every language handles input lines the same way.
+ASCII_WHITESPACE = " \t\n\r\v\f"
+
 HELP_TEXT = """\
 Yatzy calculator program.
 
@@ -41,7 +44,7 @@ def main(valid_categories, parse_dice_and_category, score):
         return
 
     for line in sys.stdin:
-        input_str = line.strip()
+        input_str = line.strip(ASCII_WHITESPACE)
         try:
             dice, category = parse_dice_and_category(input_str)
             result = score(dice, category)
