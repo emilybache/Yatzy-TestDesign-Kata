@@ -129,7 +129,11 @@ See [cli-contract.md](cli-contract.md) for the full specification.
 - [ ] After step 8, rebase `with_tests` onto the final `main` and re-run `tools/check_languages.py`.
 - [ ] Force-push `with_tests`, after confirming with Emily first.
 
-### 8. Documentation
-- [ ] Top-level README: mention all three languages and how to pick a language and version, and fix the `master` link.
-- [ ] Per-language READMEs (Python, Java, C): build and run instructions.
-- [ ] Check that `yatzy_rules.md` matches the scoring that yatzy1 implements.
+### 8. Documentation ✅
+- [x] Top-level README: the three languages, the starting tests, the command-line programs, installing
+      TextTest, choosing a version with `-v`, and a maintainers' section (contract and check script).
+      The `master` link (it was in `python/README.md`) is gone.
+- [x] Per-language READMEs: Python (requirements, pytest), Java (rewritten: `mvn test`,
+      `mvn package -DskipTests` and why), and a new one for C (CMake build in `c/build`, tests, coverage).
+- [x] `yatzy_rules.md`: all 26 examples checked against yatzy1, and all agree. Added a note listing the
+      category names the programs use (e.g. `twopairs` for "two pairs").

@@ -27,6 +27,10 @@ highest scoring category for a given roll.
 Yatzy Categories and Scoring Rules
 ----------------------------------
 
+The command-line programs write the category names in lower case without spaces: `chance`, `yatzy`, `ones`,
+`twos`, `threes`, `fours`, `fives`, `sixes`, `pair`, `twopairs`, `threeofakind`, `fourofakind`, `smallstraight`,
+`largestraight` and `fullhouse`.
+
 ### Chance:
 The player scores the sum of all dice, no matter what they read.
 For example:
