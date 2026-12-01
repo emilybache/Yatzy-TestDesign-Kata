@@ -110,15 +110,23 @@ See [cli-contract.md](cli-contract.md) for the full specification.
       languages. On `main` today: helptext passes for *1 and *3 and fails for *2 (deliberate), and Chance fails
       everywhere because nothing is approved yet. All three languages agree.
 
-### 6. Check everything
-- [ ] Every language and version builds and passes `helptext`.
-- [ ] Using the full test suite from `with_tests`, all three yatzy1 versions produce identical output.
-- [ ] yatzy2 and yatzy3 fail in the same categories, with the same output, in every language.
+### 6. Check everything ✅
+- [x] Every language and version builds. `helptext` passes for *1 and *3 and fails for *2 (deliberate).
+- [x] Using the full test suite from `with_tests`, all three yatzy1 versions pass all 16 tests.
+- [x] yatzy2 and yatzy3 fail the same tests in every language (`tools/check_languages.py` on `with_tests`):
+      - yatzy2 fails 11: Yatzy, Fours, Fives, Sixes (crashes), Twos, Pair, Twopairs, Threeofakind,
+        Largestraight, Fullhouse, helptext.
+      - yatzy3 fails 3: Yatzy (crash), Fives, Pair.
 
-### 7. Recreate `with_tests`
-- [ ] Create the branch again from the updated `main`.
-- [ ] Regenerate the 15 test cases with `generate_all_testcases.py` and approve them against yatzy1.
-- [ ] Carry the C approval tests over and add matching Java and Python approval tests.
+### 7. Recreate `with_tests` (local only, not pushed yet)
+- [x] Create the branch again from the updated `main` (local branch `with_tests`, one commit on top of `main`).
+- [x] Make `generate_all_testcases.py` work from any folder and safe to re-run. Regenerate the 15 test cases
+      and approve them with TextTest against Python yatzy1. stdin and approved files are byte-identical to
+      the old `with_tests`.
+- [x] Carry the C approval tests over unchanged; they pass with the new C build. Add the same two tests in
+      Python and Java. The per-roll output is identical in all three languages, apart from a final newline
+      that ApprovalTests.cpp adds, and the combination scores agree.
+- [ ] After step 8, rebase `with_tests` onto the final `main` and re-run `tools/check_languages.py`.
 - [ ] Force-push `with_tests`, after confirming with Emily first.
 
 ### 8. Documentation
