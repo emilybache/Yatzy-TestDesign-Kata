@@ -97,11 +97,18 @@ See [cli-contract.md](cli-contract.md) for the full specification.
       no memory errors or undefined behaviour.
 - `c/.gitignore` updated (`/build/`), and the ApprovalTests.cpp `.approval_tests_temp/` folder git-ignored.
 
-### 5. TextTest setup
-- [ ] Keep Python yatzy1 as the default in `config.yatzy`.
-- [ ] Add version config files, e.g. `config.yatzy.py2`, `config.yatzy.java1`, `config.yatzy.c3`, so a
-      language and version can be chosen with `texttest -v <version>` instead of editing files.
-- [ ] Add a Python script that builds Java and C, then runs every language and version in batch mode.
+### 5. TextTest setup ✅
+- [x] Keep Python yatzy1 as the default in `config.yatzy`, with comments listing the versions.
+- [x] Add version config files `config.yatzy.{py,java,c}{1,2,3}`, so a language and version can be chosen
+      with `texttest -v <version>` instead of editing files. Java uses `interpreter:java` with the main class
+      as the executable, and `environment.yatzy` puts `java/target/yatzy.jar` on the `CLASSPATH`. C expects
+      the build in `c/build`. CMake now puts the programs in `<build>/bin`, without a `Debug/` subfolder
+      on Visual Studio.
+- [x] Add `tools/check_languages.py`. It builds Java (`mvn package -DskipTests`) and C (`c/build`), and
+      compares every language's programs byte for byte with Python's. It then runs the TextTest suite for all
+      9 versions and checks that, for each yatzy version, every test gets the same result in all three
+      languages. On `main` today: helptext passes for *1 and *3 and fails for *2 (deliberate), and Chance fails
+      everywhere because nothing is approved yet. All three languages agree.
 
 ### 6. Check everything
 - [ ] Every language and version builds and passes `helptext`.

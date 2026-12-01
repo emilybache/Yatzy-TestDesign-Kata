@@ -1,4 +1,7 @@
-# Full path to the System Under Test (or Java Main Class name)
+# Full path to the System Under Test (or Java Main Class name).
+# By default, the tests run against Python yatzy1. To run another language or implementation,
+# choose a version with '-v', e.g. 'texttest -v java2'. The versions are
+# py1, py2, py3, java1, java2, java3, c1, c2 and c3: see the config.yatzy.<version> files.
 executable:${TEXTTEST_HOME}/python/texttest_adapter_yatzy1.py
 
 # Naming scheme to use for files for stdin,stdout and stderr

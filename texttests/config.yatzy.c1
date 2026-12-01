@@ -1,0 +1,2 @@
+# C yatzy1: build first with 'cmake -S c -B c/build' and 'cmake --build c/build'
+executable:${TEXTTEST_HOME}/c/build/bin/yatzy1_cli

@@ -1,0 +1,3 @@
+# Java Yatzy1: build first with 'mvn package -DskipTests' in the java folder
+interpreter:java
+executable:org.yatzy.cli.CliAdapterYatzy1

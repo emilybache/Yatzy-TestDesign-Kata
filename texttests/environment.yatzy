@@ -1,0 +1,2 @@
+# Lets the Java versions (-v java1, java2, java3) find the jar built by 'mvn package -DskipTests'
+CLASSPATH:${TEXTTEST_HOME}/java/target/yatzy.jar
