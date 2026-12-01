@@ -5,8 +5,17 @@ program that TextTest runs. For the same input, all of these programs must produ
 stdout and stderr**. One set of approved files in `texttests/` then works for every language.
 
 **Python is the reference.** For each version N, the Java and C yatzyN must give the same output as
-Python yatzyN for every input line. That covers which category scores what, and which lines
-give `BAD_INPUT` or `CRASH`. When this document and Python disagree, fix one of them so they match.
+Python yatzyN. That covers which category scores what, and which lines give `BAD_INPUT` or `CRASH`.
+When this document and Python disagree, fix one of them so they match.
+
+This applies to:
+
+- **yatzy1:** every input line, valid or not.
+- **yatzy2 and yatzy3:** every *well-formed* line, meaning a line yatzy1 accepts (five dice from 1 to 6 and a
+  valid category). These versions don't validate input, so Python accepts things in malformed lines
+  that other languages can't reproduce. Examples are arbitrary-size integers like `99999999999999999999`,
+  `1_0`, and non-ASCII digits. For malformed lines, the yatzy2/3 ports can give whatever result their
+  code naturally produces, so shared approved test files must not contain malformed lines for these versions.
 
 ## General
 
@@ -95,8 +104,14 @@ other than a validation error, a Java runtime exception, or an error code from a
 The stderr message is always just `unexpected error`. Stack traces, exception names and
 language-specific messages must not appear, because they could never match across languages.
 
-Some crashes are deliberate bugs in the exercise, e.g. Python yatzy2 `fours`/`fives`/`sixes` and
-yatzy3 `yatzy`. The Java and C ports must crash on the same lines.
+Some crashes are deliberate bugs in the exercise. With well-formed input, Python crashes on every roll
+in these categories, and the Java and C ports must crash on the same lines:
+
+| Version | Categories that always crash |
+|---|---|
+| yatzy1 | none |
+| yatzy2 | `yatzy`, `fours`, `fives`, `sixes` |
+| yatzy3 | `yatzy` |
 
 ## Differences from the old Python behaviour
 

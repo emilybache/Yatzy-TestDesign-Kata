@@ -1,2 +1,5 @@
 *.pyc
 .idea
+*.received.*
+__pycache__/
+.pytest_cache/

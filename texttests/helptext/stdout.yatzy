@@ -7,8 +7,6 @@ You should pass dice rolls to standard input, formatted as one roll of five dice
 
 where <category> should be one of:
 
-['chance', 'fives', 'fourofakind', 'fours', 'fullhouse', 'largestraight', 'ones', 'pair', 'sixes', 'smallstraight', 'threeofakind', 'threes', 'twopairs', 'twos', 'yatzy']
+chance, fives, fourofakind, fours, fullhouse, largestraight, ones, pair, sixes, smallstraight, threeofakind, threes, twopairs, twos, yatzy
 
 This program will then print the calculated score to standard output, and any error messages to standard error.
-
-        

@@ -1,21 +1,24 @@
 #!/usr/bin/env python
 
-import sys
+import re
 from collections import defaultdict
+
+from invalid_input import InvalidInput
+
+WHOLE_NUMBER = re.compile(r"[+-]?[0-9]+")
 
 
 def parse_dice_and_category(input_str):
-    try:
-        dice, category = input_str.split()
-    except ValueError as e:
-        raise ValueError("Input should contain a space separating dice and category")
-
-    return parse_dice(dice), _validate_category(category)
+    fields = input_str.split()
+    if len(fields) != 2:
+        raise InvalidInput("Input should contain a space separating dice and category")
+    dice_str, category = fields
+    return parse_dice(dice_str), _validate_category(category)
 
 
 def _validate_category(category_str):
-    if not category_str.strip() in CATEGORIES.keys():
-        raise ValueError("Unknown category: {}".format(category_str))
+    if category_str not in CATEGORIES:
+        raise InvalidInput(f"Unknown category: {category_str}")
     return category_str
 
 
@@ -24,13 +27,15 @@ def valid_categories():
 
 
 def parse_dice(dice_str):
-    dice = [int(d) for d in dice_str.strip().split(',')]
-    if len(dice) != 5:
-        raise ValueError("Wrong number of dice. Expected 5, got {}".format(len(dice)))
-    outside_range = filter(lambda x: x < 1 or x > 6, dice)
-    if len(list(outside_range)) > 0:
-        raise ValueError("Illegal dice values: {}".format(outside_range))
-    return dice
+    values = dice_str.split(',')
+    if not all(WHOLE_NUMBER.fullmatch(value) for value in values):
+        raise InvalidInput(f"Dice values must be whole numbers: {dice_str}")
+    if len(values) != 5:
+        raise InvalidInput(f"Wrong number of dice. Expected 5, got {len(values)}")
+    outside_range = [value for value in values if not 1 <= int(value) <= 6]
+    if outside_range:
+        raise InvalidInput(f"Illegal dice values: {', '.join(outside_range)}")
+    return [int(value) for value in values]
 
 
 def score(dice, category):

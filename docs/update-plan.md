@@ -46,12 +46,17 @@ See [cli-contract.md](cli-contract.md) for the full specification.
       therefore gives CRASH instead of BAD_INPUT.
 - [x] Contract written down in `docs/cli-contract.md`.
 
-### 2. Python
-- [ ] Update `texttest_adapter.py` to follow the contract (help format, catch unexpected exceptions per line).
-- [ ] Fix the filter-object message bug in yatzy1 `parse_dice`.
-- [ ] Keep all deliberate bugs in yatzy2/3, including the crash bugs.
-- [ ] Re-approve `texttests/helptext/stdout.yatzy`.
-- [ ] Add `requirements.txt` (texttest, approvaltests) and an optional approvaltests starter test.
+### 2. Python ✅
+- [x] Update `texttest_adapter.py` to follow the contract (help format, catch unexpected exceptions per line,
+      `\n` line endings, UTF-8). Validation errors use a new `InvalidInput` exception (`python/invalid_input.py`).
+- [x] Fix the filter-object message bug in yatzy1 `parse_dice`, and make its validation follow the contract
+      (ASCII whole numbers only, checks in the contract's order).
+- [x] Keep all deliberate bugs in yatzy2/3, including the crash bugs. With valid input, yatzy2 crashes on
+      `yatzy`, `fours`, `fives`, `sixes` and yatzy3 on `yatzy` (both now recorded in the contract).
+- [x] Re-approve `texttests/helptext/stdout.yatzy`. yatzy1 and yatzy3 pass; yatzy2 fails because of its deliberate unsorted category order.
+- [x] Add `python/requirements.txt` (approvaltests, pytest) and a starter test `python/test_yatzy1.py`, with
+      nothing approved, like the C starter test. TextTest is left out of the requirements because it's
+      installed separately (e.g. as a `uv` tool), together with its GUI dependencies.
 
 ### 3. Java
 - [ ] Modernise `pom.xml`: Java 17+ through `maven.compiler.release`, JUnit 5 and ApprovalTests.Java.

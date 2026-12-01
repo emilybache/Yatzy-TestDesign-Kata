@@ -1,0 +1,2 @@
+approvaltests>=15
+pytest>=8

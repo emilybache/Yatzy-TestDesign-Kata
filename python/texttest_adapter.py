@@ -1,21 +1,21 @@
 """
 This module adapts the Yatzy program for use on the command line with TextTest.
-It uses three methods that the Yatzy program must define:
+It uses three functions that the Yatzy program must define:
 
     valid_categories()
     parse_dice_and_category(input_string)
     score(dice, category)
 
-It takes input on standard input.
-It will then print out the results of the score on standard output and standard error.
-It can alternatively print out help text if '--help' is included in the command line arguments.
+It reads dice rolls from standard input, one per line, and prints the score for each one on standard output.
+Error messages go to standard error. If '--help' or '-h' is given on the command line, it prints help text instead.
 
+The exact output format is specified in docs/cli-contract.md, and is the same for every language.
 """
 import sys
 
-def main(valid_categories, parse_dice_and_category, score):
-    if "--help" in sys.argv or '-h' in sys.argv:
-        print("""\
+from invalid_input import InvalidInput
+
+HELP_TEXT = """\
 Yatzy calculator program.
 
 You should pass dice rolls to standard input, formatted as one roll of five dice followed by the category to score:
@@ -25,20 +25,30 @@ You should pass dice rolls to standard input, formatted as one roll of five dice
 
 where <category> should be one of:
 
-{}
+{categories}
 
 This program will then print the calculated score to standard output, and any error messages to standard error.
+"""
 
-        """.format(valid_categories()))
-        sys.exit(0)
-        
-    for yatzy_input in sys.stdin.readlines():
-        dice_and_category_str = yatzy_input.strip()
-        category = None
+
+def main(valid_categories, parse_dice_and_category, score):
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", newline="\n")
+
+    args = sys.argv[1:]
+    if "--help" in args or "-h" in args:
+        sys.stdout.write(HELP_TEXT.format(categories=", ".join(valid_categories())))
+        return
+
+    for line in sys.stdin:
+        input_str = line.strip()
         try:
-            dice, category = parse_dice_and_category(dice_and_category_str)
-            points = score(dice, category)
-        except ValueError as e:
-            sys.stderr.write("ERROR in input '{}': {}\n".format(dice_and_category_str, e))
-            points = "BAD_INPUT"
-        print("""[{}] {}""".format(dice_and_category_str, points))
+            dice, category = parse_dice_and_category(input_str)
+            result = score(dice, category)
+        except InvalidInput as e:
+            sys.stderr.write(f"ERROR in input '{input_str}': {e}\n")
+            result = "BAD_INPUT"
+        except Exception:
+            sys.stderr.write(f"ERROR in input '{input_str}': unexpected error\n")
+            result = "CRASH"
+        sys.stdout.write(f"[{input_str}] {result}\n")
